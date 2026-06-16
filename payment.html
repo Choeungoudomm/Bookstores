@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .book-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: green;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: blue;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout-box">
+
+    <h2>Checkout</h2>
+
+    <div class="book-name" id="bookName"></div>
+    <div class="price" id="bookPrice"></div>
+
+    <button onclick="payNow()">Pay Now</button>
+<button onclick="cancel()">Cancel</button>
+
+</div>
+
+<script>
+    const book = localStorage.getItem("selectedBook");
+    const price = localStorage.getItem("selectedPrice");
+
+    document.getElementById("bookName").textContent = book;
+    document.getElementById("bookPrice").textContent = price;
+
+    function payNow() {
+        alert("Payment successful for " + book);
+
+        localStorage.removeItem("selectedBook");
+        localStorage.removeItem("selectedPrice");
+
+        window.location.href = "index.html";
+    }
+
+    function cancel() {
+        alert("Cancelled");
+
+        localStorage.removeItem("selectedBook");
+        localStorage.removeItem("selectedPrice");
+
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
